@@ -1,4 +1,12 @@
+import { useContext } from "react";
+import { UserContext } from "../context/UserContext";
+import { useEffect } from "react";
+
 let SideBar = () => {
+  let { weatherData } = useContext(UserContext);
+
+  console.log(weatherData);
+
   return (
     <div className="w-[30%] bg-blue-400">
       <div className="text-center">
@@ -10,7 +18,7 @@ let SideBar = () => {
           className="border border-zinc-500 rounded-l-md w-[auto]"
         />
         <button className="text-lg px-[12px] py-[5px] bg-yellow-400">
-          <i class="fa-solid fa-magnifying-glass"></i>
+          <i className="fa-solid fa-magnifying-glass"></i>
         </button>
       </div>
     </div>
