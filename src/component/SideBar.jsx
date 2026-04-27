@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { UserContext } from "../context/UserContext";
 import { useEffect } from "react";
+import WeatherDetail from "./WeatherDetail";
 
 let SideBar = () => {
   let { weatherData } = useContext(UserContext);
@@ -8,19 +9,22 @@ let SideBar = () => {
   console.log(weatherData);
 
   return (
-    <div className="w-[30%] bg-blue-400">
-      <div className="text-center">
-        <h1 className="m-4 p-2 text-2xl font-bold ">WeatherChecker</h1>
+    <div className="w-[30%] bg-[rgba(255,255,255,0.1)] m-4">
+      <div className="">
+        <h1 className="m-4 p-2 text-3xl font-bold text-yellow-400 ">
+          WeatherChecker
+        </h1>
       </div>
-      <div className="p-4">
+      <div className="p-4 text-white transition-all duration-300 ease-in-out hover:scale-110">
         <input
           type="text"
-          className="border border-zinc-500 rounded-l-md w-[auto]"
+          className="bg-[#42275a]  rounded-l-full min-w-[80%] h-[39px] outline-none  pl-4"
         />
-        <button className="text-lg px-[12px] py-[5px] bg-yellow-400">
+        <button className=" outline-none text-lg px-[12px] py-[5px] bg-[#42275a] text-white rounded-r-full">
           <i className="fa-solid fa-magnifying-glass"></i>
         </button>
       </div>
+      <WeatherDetail />
     </div>
   );
 };
