@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import { Children } from "react";
 import { createContext } from "react";
 
+//single api https://api.openweathermap.org/data/2.5/weather?q=London,uk&APPID=b41899846bf573e0d962307a16303453
+
 const UserContext = createContext();
 
 let UserProvider = ({ children }) => {
@@ -11,7 +13,7 @@ let UserProvider = ({ children }) => {
   useEffect(() => {
     let fetchData = async () => {
       let response = await fetch(
-        "https://api.openweathermap.org/data/2.5/weather?q=London,uk&APPID=b41899846bf573e0d962307a16303453"
+        "https://api.openweathermap.org/data/2.5/forecast?q=london&appid=b41899846bf573e0d962307a16303453"
       );
       let data = await response.json();
       setWeatherData(data);
