@@ -17,7 +17,7 @@ let UserProvider = ({ children }) => {
       setWeatherData(data);
       console.log(weatherData);
     };
-    
+    fetchData();
   }, []);
 
   return (
