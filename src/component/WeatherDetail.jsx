@@ -32,6 +32,18 @@ let WeatherDetail = () => {
           <h1>{getDirection(122)}</h1>
         </div>
       </div>
+      <div className="flex justify-around w-full">
+        <div className="flex flex-col items-center w-full ">
+          <h1 className="text-2xl font-semibold text-yellow-400">
+            Visibility{" "}
+          </h1>
+          <h1 className="p-2">1000 m</h1>
+        </div>
+        <div className="flex flex-col items-center w-full ">
+          <h1 className="text-2xl font-semibold text-yellow-400">Clouds</h1>
+          <h1 className="p-2">100%</h1>
+        </div>
+      </div>
     </div>
   );
 };

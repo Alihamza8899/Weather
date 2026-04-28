@@ -9,7 +9,7 @@ let SideBar = () => {
   console.log(weatherData);
 
   return (
-    <div className="w-[30%] bg-[rgba(255,255,255,0.1)] m-4">
+    <div className="w-[30%] bg-[rgba(255,255,255,0.1)] m-4 rounded-lg">
       <div className="">
         <h1 className="m-4 p-2 text-3xl font-bold text-yellow-400 ">
           WeatherChecker
