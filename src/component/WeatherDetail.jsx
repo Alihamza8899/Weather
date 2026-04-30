@@ -35,7 +35,7 @@ let WeatherDetail = () => {
         <h1>{weatherData.weather[0].main}</h1>
         <h1>{weatherData.weather[0].description}</h1>
       </div>
-      <div className="flex items-center flex-col w-full p-8">
+      <div className="flex items-center flex-col w-full py-8">
         <h1 className="text-yellow-400 text-2xl font-semibold">Wind </h1>
         <div className="flex justify-around py-6 w-full">
           <h1>{weatherData.wind.speed} m/s</h1>

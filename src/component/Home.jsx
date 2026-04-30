@@ -8,7 +8,7 @@ let Home = () => {
   let { weatherData } = useContext(UserContext);
   if (!weatherData) return <Loading />;
   return (
-    <div className="flex w-[100%] h-screen">
+    <div className=" md:flex w-[100%] min-h-screen">
       <SideBar />
       <MainPage />
     </div>
