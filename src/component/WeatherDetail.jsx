@@ -22,7 +22,7 @@ let WeatherDetail = () => {
         </h1>
         <h1>2026,23 tues</h1>
       </div>
-      <div className="flex justify-around items-center w-full pt-4 text-white">
+      <div className="flex justify-around items-center w-full pt-4 ">
         <img
           src={`https://openweathermap.org/img/wn/${weatherData.weather[0].icon}@2x.png`}
           alt={`weather${weatherData.weather[0].icon}`}
