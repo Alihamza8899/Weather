@@ -1,4 +1,8 @@
+import { useContext } from "react";
+import { UserContext } from "../context/UserContext";
+
 let WeatherDetail = () => {
+  let { weatherData } = useContext(UserContext);
   let getDirection = (deg) => {
     if (deg >= 337 || deg < 22) return "North";
     if (deg >= 22 && deg < 67) return "North East";
@@ -13,23 +17,29 @@ let WeatherDetail = () => {
     <div className="flex flex-col items-center justify-center text-white">
       <div className="flex justify-around w-full text-yellow-400 text-lg font-semibold ">
         <h1>
-          <i className="fa-solid fa-location-dot text-white"></i>London
+          <i className="fa-solid fa-location-dot text-white"></i>
+          {weatherData.name}
         </h1>
         <h1>2026,23 tues</h1>
       </div>
-      <div className="flex justify-around items-center w-full pt-4">
-        <img src="https://openweathermap.org/img/wn/04d@2x.png" alt="weather" />
-        <h1 className="text-5xl font-bold">21°C</h1>
+      <div className="flex justify-around items-center w-full pt-4 text-white">
+        <img
+          src={`https://openweathermap.org/img/wn/${weatherData.weather[0].icon}@2x.png`}
+          alt={`weather${weatherData.weather[0].icon}`}
+        />
+        <h1 className="text-5xl font-bold">
+          {(weatherData.main.temp - 273).toFixed(0)}°C
+        </h1>
       </div>
       <div className="flex justify-around w-full">
-        <h1>Clouds</h1>
-        <h1>Overcast Clouds</h1>
+        <h1>{weatherData.weather[0].main}</h1>
+        <h1>{weatherData.weather[0].description}</h1>
       </div>
-      <div className="flex items-start flex-col w-full p-8">
+      <div className="flex items-center flex-col w-full p-8">
         <h1 className="text-yellow-400 text-2xl font-semibold">Wind </h1>
         <div className="flex justify-around py-6 w-full">
-          <h1>5.14 m/s</h1>
-          <h1>{getDirection(122)}</h1>
+          <h1>{weatherData.wind.speed} m/s</h1>
+          <h1>{getDirection(weatherData.wind.deg)}</h1>
         </div>
       </div>
       <div className="flex justify-around w-full">
@@ -37,11 +47,11 @@ let WeatherDetail = () => {
           <h1 className="text-2xl font-semibold text-yellow-400">
             Visibility{" "}
           </h1>
-          <h1 className="p-2">1000 m</h1>
+          <h1 className="p-2">{weatherData.visibility / 1000} km</h1>
         </div>
         <div className="flex flex-col items-center w-full ">
           <h1 className="text-2xl font-semibold text-yellow-400">Clouds</h1>
-          <h1 className="p-2">100%</h1>
+          <h1 className="p-2">{weatherData.clouds.all} %</h1>
         </div>
       </div>
     </div>

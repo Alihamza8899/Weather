@@ -4,8 +4,18 @@ import { useEffect } from "react";
 import WeatherDetail from "./WeatherDetail";
 
 let SideBar = () => {
-  let { weatherData } = useContext(UserContext);
+  let { weatherData, searchData, setSearchData, setIsSearch, fetchData } =
+    useContext(UserContext);
 
+  useEffect(() => {
+    let handleEnter = (e) => {
+      if (e.key == "Enter") {
+        setIsSearch(true);
+      }
+    };
+    document.addEventListener("keypress", handleEnter);
+    return () => document.removeEventListener("keypress", handleEnter);
+  }, []);
   console.log(weatherData);
 
   return (
@@ -19,8 +29,13 @@ let SideBar = () => {
         <input
           type="text"
           className="bg-[#42275a]  rounded-l-full min-w-[80%] h-[39px] outline-none  pl-4"
+          value={searchData}
+          onChange={(e) => setSearchData(e.target.value)}
         />
-        <button className=" outline-none text-lg px-[12px] py-[5px] bg-[#42275a] text-white rounded-r-full">
+        <button
+          onClick={() => fetchData()}
+          className=" outline-none text-lg px-[12px] py-[5px] bg-[#42275a] text-white rounded-r-full"
+        >
           <i className="fa-solid fa-magnifying-glass"></i>
         </button>
       </div>
