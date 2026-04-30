@@ -3,6 +3,7 @@ import { UserContext } from "../context/UserContext";
 
 let WeatherDetail = () => {
   let { weatherData } = useContext(UserContext);
+  const date = new Date();
   let getDirection = (deg) => {
     if (deg >= 337 || deg < 22) return "North";
     if (deg >= 22 && deg < 67) return "North East";
@@ -20,7 +21,7 @@ let WeatherDetail = () => {
           <i className="fa-solid fa-location-dot text-white"></i>
           {weatherData.name}
         </h1>
-        <h1>2026,23 tues</h1>
+        <h1>{date.toLocaleDateString()}</h1>
       </div>
       <div className="flex justify-around items-center w-full pt-4 ">
         <img
