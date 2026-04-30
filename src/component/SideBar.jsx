@@ -15,7 +15,7 @@ let SideBar = () => {
     };
     document.addEventListener("keypress", handleEnter);
     return () => document.removeEventListener("keypress", handleEnter);
-  }, []);
+  }, [searchData]);
   console.log(weatherData);
 
   return (

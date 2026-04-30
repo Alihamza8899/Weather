@@ -30,7 +30,7 @@ let UserProvider = ({ children }) => {
       for (let i = 1; i < 7; i++) {
         let targetDate = date_now - i * secondInDay;
         let pre_response = fetch(
-          `https://api.openweathermap.org&lat=${lat}&lon=${lon}&dt=${targetDate}&APPID=b41899846bf573e0d962307a16303453`
+          `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&dt=${targetDate}&APPID=b41899846bf573e0d962307a16303453`
         ).then((res) => res.json());
 
         pastData.push(pre_response);
@@ -38,7 +38,7 @@ let UserProvider = ({ children }) => {
       try {
         let historyData = await Promise.all(pastData);
         setPre_WeatherData(historyData);
-        console.log(historyData);
+        // console.log(historyData);
       } catch (error) {
         console.log(error);
       }
@@ -53,7 +53,14 @@ let UserProvider = ({ children }) => {
 
   return (
     <UserContext.Provider
-      value={{ weatherData, searchData, setSearchData, setIsSearch, fetchData }}
+      value={{
+        weatherData,
+        searchData,
+        setSearchData,
+        setIsSearch,
+        fetchData,
+        pre_weatherData,
+      }}
     >
       {children}
     </UserContext.Provider>
